@@ -1,0 +1,156 @@
+body {
+    /*cor de todo site*/
+    background-color: burlywood;
+    color: black;
+    font-family: Times New Roman;
+    line-height: 1.5;
+    font-size: 19px;
+    /*fundo*/
+  
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    /*cor dos detalhes*/
+    dialog {
+        background-color: burlywood;
+    }
+
+    /*estilagen do preenchimento do pedido*/
+    dialog form div label {
+        border-radius: 50px;
+        font-family: Times New Roman;
+        padding: 9px 7px;
+        font-size: 19px;
+
+    }
+
+    /*alinhamento da zona fazer pedido*/
+    .linha {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line)
+    }
+
+
+    /* em analise, verificação, recebido e concluido*/
+    .passo {
+        padding: 12px 18px;
+        margin: 3px;
+        border: black;
+        border-radius: 99999px;
+        background-color: lime;
+    }
+
+    /* bordas da entrega*/
+    dialog form div select {
+        border-radius: 60px;
+        border-color: wheat;
+        background-color: whitesmoke;
+        font-size: 19px;
+        padding: 5px 30px;
+    }
+
+    /* bordas do preencimento do pedido*/
+    dialog div input {
+        border-radius: 60px;
+        gap: 9.9;
+        border-color: wheat;
+        background-color: whitesmoke;
+        font-size: 19px;
+        padding: 5px 30px;
+
+    }
+
+
+    main {
+
+        /*bordas da barra de pesquisa*/
+        input {
+            font-size: 16px;
+            border: 19px;
+            border-radius: 50px;
+            background-color: whitesmoke;
+            color: black;
+            font-family: Times New Roman;
+            padding: 9px 7px;
+            margin: 20px;
+        }
+
+        .cat {
+            background-color: aqua;
+        }
+
+        /* bordas da barra de opções de pesquisa*/
+        select {
+            border: 19px;
+            border-radius: 50px;
+            background-color: whitesmoke;
+            color: black;
+            font-family: Times New Roman;
+            padding: 9px 7px;
+            font-size: 16px;
+        }
+
+        /*enquadramento das categorias*/
+
+        ul section {
+            padding: 9px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            font-family: Times New Roman;
+            font-size: 19px;
+            gap: 30px;
+            margin: 10px;
+
+        }
+
+    }
+
+
+}
+
+/*tudo acerca de todos botões*/
+button {
+    font-family: perpetua titling mt;
+    font-weight: 50px;
+    display: inline-block;
+    padding: 11px 22px;
+    background-color: chocolate;
+    color: black;
+    border-radius: 12px;
+    text-decoration: none;
+    border-color: yellow;
+    font-weight: bold;
+    margin: 5px;
+}
+
+/*nota de despididas*/
+footer {
+    color: red;
+    text-align: center;
+}
+
+/*enquadramento dos botões consultar, pedido e voltar*/
+header div nav {
+
+    button {
+        display: inline;
+        margin-right: 19px;
+        padding: 13px 30px;
+        margin: 31px;
+    }
+
+    /* sobre o botão voltar*/
+    form button {
+        justify-content: center;
+        padding: 11px 23px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+}
