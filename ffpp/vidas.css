@@ -1,0 +1,64 @@
+/*primeira pagina*/
+body {
+
+    /*imagem de fundo*/
+   
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-color: burlywood;
+    font-family: Times New Roman;
+}
+
+@media (max-width: 600px) {
+    legend {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+
+}
+
+/*enquadramento dos btns e nota de boas vindas*/
+legend {
+    padding: 209px 20px;
+}
+
+/*enquadramento do logo*/
+b {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-position: center;
+    background-size: cover;
+    opacity: 0.8;
+}
+
+/* enquadramento do botão iniciar*/
+
+form {
+    margin: 12px 455px auto;
+}
+
+form button {
+    background-color: chocolate;
+    border-radius: 15px;
+    border-color: yellow;
+    color: black;
+    font-family: Times New Roman;
+    font-size: 25px;
+    font-weight: bold;
+    margin-right: 0 auto;
+    padding: 12px 39px;
+    text-decoration: none;
+}
+
+
+/* enquadramento da nota de boas vindas*/
+h1 {
+    margin: 12px;
+    color: black;
+    font-size: 50px;
+    text-transform: uppercase;
+    text-align: center;
+}

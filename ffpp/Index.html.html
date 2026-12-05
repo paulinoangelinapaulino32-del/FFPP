@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LRV</title>
+</head>
+<!-- pagina secundária -->
+
+<body>
+    <header>
+        <!-- link para primeira pagina e a parte css -->
+        <link rel="stylesheet" href="my project.css">
+        <!-- botao voltar -->
+        <div class="wrap top">
+            <nav aria-label="Principal">
+                <form action="vidas.html" method="get">
+                    <button>voltar</button>
+                </form>
+                <!-- botões pedido e consultar -->
+                <button class="btn ghost" id="btnTrack">Cosultar</button>
+                <button class="btn" id="btnCart" aria-label="Abrir pedido">Pedido(<span id="cnt">0</span>)</button>
+            </nav>
+        </div>
+        <p></p>
+
+    </header>
+    </div>
+
+
+    <!--barra de pesquisa-->
+    <main class="wrap">
+        <section class="filtros" aria-label="Pesquisa e filtros">
+
+            <input id="q" type="search" placeholder="Pesquisar documento…" aria-label="Pesquisar documento">
+            <select id="cat" aria-label="Categoria">
+                <option value="">Todas as categorias</option>
+            </select>
+            <select id="prazo" aria-label="Prazo">
+                <option value="">Qualquer prazo</option>
+                <option value="1">Até 1 dia</option>
+                <option value="15">Até 15 dias</option>
+                <option value="30">Até 30 dias</option>
+            </select>
+            <select id="ord" aria-label="Ordenar">
+                <option value="az">A–Z</option>
+                <option value="preco">Preço</option>
+                <option value="prazo">Prazo</option>
+            </select>
+        </section>
+
+        <ul>
+            <section class="grid" id="lista" aria-live="polite"></section>
+        </ul>
+
+
+    </main>
+
+    <p></p>
+    <!-- nota de despididas -->
+    <footer><u>Esperamos que gostaste da nossa Loja de Registos Virtual!</u></footer>
+    <!-- Detalhes -->
+    <dialog id="dDet">
+        <div class="dlg" id="detBody"></div>
+    </dialog>
+    <!-- botão fechar e fazer pedido -->
+    <dialog id="dCart">
+        <div class="dlg">
+            <button class="btn line fechar" data-close>Fechar</button>
+            <h2>Pedido</h2>
+            <div id="cartBody"></div>
+            <div class="total" id="cartTotal"></div>
+            <button class="btn" id="btnCheckout">Fazer pedido</button>
+        </div>
+    </dialog>
+    <!-- preenchimento do pedido -->
+    <dialog id="dForm">
+        <form class="dlg" id="form" novalidate>
+            <button type="button" class="btn line fechar" data-close>Fechar</button>
+            <h2>Dados do pedido</h2>
+            <div class="campo"><label for="nome"> <b>Nome completo: </b></label><input id="nome" name="nome"
+                    autocomplete="name"><span class="erro"></span></div>
+            <div class="dupla">
+                <div class="campo"><label for="doc"><b>Nº do documento: </b></label><input id="doc" name="doc"><span
+                        class="erro"></span>
+                </div>
+                <div class="campo"><label for="nasc"><b>Data de nascimento: </b></label><input id="nasc" name="nasc"
+                        type="date"><span class="erro"></span></div>
+            </div>
+            <div class="dupla">
+                <div class="campo"><label for="email"><b>Email: </b></label><input id="email" name="email" type="email"
+                        autocomplete="email"><span class="erro"></span></div>
+                <div class="campo"><label for="tel"><b>Telefone: </b></label><input id="tel" name="tel" type="tel"
+                        autocomplete="tel"><span class="erro"></span></div>
+            </div>
+            <div class="campo"><label for="mor"><b>Morada: </b></label><input id="mor" name="mor"
+                    autocomplete="street-address"><span class="erro"></span></div>
+            <div class="campo"><label for="ent"><b>Forma de entrega: </b></label>
+                <select id="ent" name="ent">
+                    <option value="Domiciliar">Ao Domícilio</option>
+                    <option value="Por Busca">Numa Identicação ou Loja registos mais proxima</option>
+                </select>
+            </div>
+            <button class="btn" type="submit">Confirmar pedido</button>
+        </form>
+    </dialog>
+    <!-- acerca da confirmação do pedido -->
+    <dialog id="dOk">
+        <div class="dlg">
+            <p class="ok">✔ Pedido registado com sucesso</p>
+            <p>Guarde o número para consultar o estado:</p>
+            <div class="num" id="numPedido"></div>
+            <button class="btn" data-close>Concluir</button>
+        </div>
+    </dialog>
+    <!-- consultar -->
+    <dialog id="dTrack">
+        <div class="dlg">
+            <button class="btn line fechar" data-close>Fechar</button>
+            <h2>Cosultar Pedido</h2>
+            <div class="campo"><label for="nTrack">Número do pedido: </label><input id="nTrack"
+                    placeholder="ex.: NP-123456">
+            </div>
+            <button class="btn" id="btnBuscar">Consultar</button>
+            <div id="trackRes" aria-live="polite"></div>
+        </div>
+    </dialog>
+
+    <script>
+        /* ===== Dados: catálogo de serviços ===== */
+        const SERVICOS = [
+            {id: 1, nome: "Bilhete de Identidade", ico: "", cat: "Identificação", preco: "1ª via gratuito, renovação 455", prazo: 15, validade: "vitalício ou de 5-10", desc: "Documento que serve para comprovar a identidade civil e a nacionalidade do cidadão.", docs: ["1ª via: Acento de nascimento ou cédula", "bilhete dos pais", "Fotografia tipo passe"]},
+            {id: 2, nome: "Registo Criminal", ico: "", cat: "Judicial", preco: "450-5720", prazo: 2, validade: "três meses", desc: "Documento que serve para atestar a existência ou ausência  de antecedentes criminais do cidadão, é exigido para concursos públicos, empregos obtenção de vistos, porte de arma ou processo judiciais.", docs: ["Bilhete de identidade(ou passaporte/cartão de residente, no caso de estrangeiros)", "Recolha biométrica no local"]},
+            {id: 3, nome: "Acento de Nascimento", ico: "", cat: "Certidões", preco: 3828,  prazo: 3, validade: "Todos", desc: "Documento que serve para atribuir personalidade juridica, nome filhação e nacionalidade do cidadão.", docs: ["Bilhete de identidade dos Pais"]},
+            {id: 4, nome: "Certidão de Casamento", ico: "", cat: "Certidões", preco: "4828-6675", prazo: 1, validade: "todos", desc: "Documento que serve para comprovar oficialmente a união matrimonial perante a lei.", docs: ["Bilhete de identidade (dos Noivos)"]},
+            {id: 5, nome: "Boletim de Óbito", ico: "", cat: "Certidões", preco: "475-1425", prazo: 3, validade: "todos", desc: "Documento que comprova legalmente o falecimento para efeitos de herança.", docs: ["Bilhete de identidade do Malogrado", "Comprovativo Parentesco"]},
+            {id: 6, nome: "Registo Comercial", ico: "", cat: "Empresas", preco: 25000, prazo: 15, validade: 10, desc: "Documento que serve para registar uma empresa.", docs: ["NIF da empresa", "Bilhete de identidade do Propretário"]},
+            {id: 7, nome: "Atestado de Residência", ico: "", cat: "Certidões", preco: 3000, prazo: 2, validade: 10, desc: "Documento que comprova a posse de um terreno.", docs: ["Bilhete de identidade", "Contrato ou fatura de serviços"]},
+            {id: 9, nome: "Cartão de Contribuinte", ico: "", cat: "Identificação", preco: 5000, prazo: 5, validade: 15, desc: "Documento que comprova a contribuição fiscal.", docs: ["Bilhete de identidade", "Comprovativo de morada"]},
+            {id: 10, nome: "Passaporte", ico: "", cat: "Identificação", preco: 75000, prazo: 15, validade: 10, desc: "Documento que permite um cidadão viajar de avião.", docs: ["Bilhete de identidade", "Acento de nascimento", "Duas fotografias", "Comprovativo de pagamento"]}
+        ];
+        const $ = s => document.querySelector(s);
+        /* Formata em Kwanzas (AOA): 7500 -> "7 500 Kz" */
+        const kz = n => n.toLocaleString("pt-PT", {maximumFractionDigits: 0}) + " Kz";
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+        /* ===== Armazenamento seguro ===== */
+        const store = {
+            get(k, d) {try {const v = localStorage.getItem(k); return v ? JSON.parse(v) : d} catch (e) {return d} },
+            set(k, v) {try {localStorage.setItem(k, JSON.stringify(v))} catch (e) { } }
+        };
+        let carrinho = store.get("np_cart", []);
+        const guardar = () => {store.set("np_cart", carrinho); atualizarContador()};
+
+        /* ===== prazo e preço ===== */
+        function filtrar() {
+            const q = $("#q").value.trim().toLowerCase(), c = $("#cat").value, p = +$("#prazo").value || 0, o = $("#ord").value;
+            let r = SERVICOS.filter(s => (!q || s.nome.toLowerCase().includes(q)) && (!c || s.cat === c) && (!p || s.prazo <= p));
+            r.sort((a, b) => o === "preco" ? a.preco - b.preco : o === "prazo" ? a.prazo - b.prazo : a.nome.localeCompare(b.nome, "pt"));
+            return r;
+        }
+        /* organização dos detalhes*/
+        function desenharLista() {
+            const r = filtrar();
+            $("#lista").innerHTML = r.length ? r.map(s => `
+   <article class="card">
+     <div class="ico" aria-hidden="true">${s.ico}</div>
+     <h3>${esc(s.nome)}</h3>
+     <div class="meta"><span class="badge">${esc(s.cat)}</span><span> ${s.prazo} ${s.prazo > 1 ? "dias" : "dia"}</span></div>
+     <div class="meta"><span> Validade: ${s.validade} anos</span></div>
+     <p>${esc(s.desc)}</p>
+     <div class="meta"><span class="preco">${kz(s.preco)}</span></div>
+     <div class="acoes"><button class="btn line" data-det="${s.id}">Detalhes</button><button class="btn" data-add="${s.id}">Selecionar</button></div>
+   </article>`).join("") : `<p class="vazio">Nenhum serviço encontrado. Altere a pesquisa ou os filtros.</p>`;
+        }
+        /* IDs */
+        function iniciarFiltros() {
+            [...new Set(SERVICOS.map(s => s.cat))].sort().forEach(c => $("#cat").insertAdjacentHTML("beforeend", `<option>${c}</option>`));
+            ["#q", "#cat", "#prazo", "#ord"].forEach(i => $(i).addEventListener("input", desenharLista));
+        }
+
+        /* ===== botão Detalhes ===== */
+        function abrirDetalhes(id) {
+            const s = SERVICOS.find(x => x.id === id);
+            $("#detBody").innerHTML = `<button class="btn line fechar" data-close>Fechar</button>
+   <div class="ico" aria-hidden="true">${s.ico}</div><h2>${esc(s.nome)}</h2>
+   <p>${esc(s.desc)}</p>
+   <p><strong>Preço:</strong> ${kz(s.preco)} · <strong>Prazo:</strong> ${s.prazo} dia(s)</p>
+   <p><strong>Validade do Documento:</strong> ${s.validade} anos</p>
+   <strong>Documentos Necessários:</strong><ul class="docs">${s.docs.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+   <button class="btn" data-add="${s.id}">Selecionar pedido</button>`;
+            $("#dDet").showModal();
+        }
+
+        /* ===== pedido ===== */
+        function adicionar(id) {
+            const i = carrinho.find(x => x.id === id);
+            i ? i.qtd++ : carrinho.push({id, qtd: 1});
+            guardar();
+        }
+        /* quantidade de pedidos */
+        function mudarQtd(id, d) {
+            const i = carrinho.find(x => x.id === id); if (!i) return;
+            i.qtd += d; if (i.qtd < 1) carrinho = carrinho.filter(x => x.id !== id);
+            guardar(); desenharCarrinho();
+        }
+        const totalCarrinho = () => carrinho.reduce((t, i) => t + SERVICOS.find(s => s.id === i.id).preco * i.qtd, 0);
+        function atualizarContador() {$("#cnt").textContent = carrinho.reduce((n, i) => n + i.qtd, 0)}
+        function desenharCarrinho() {
+            $("#cartBody").innerHTML = carrinho.length ? carrinho.map(i => {
+                const s = SERVICOS.find(x => x.id === i.id);
+                return `<div class="linha"><span>${s.ico} ${esc(s.nome)}<br><small>${kz(s.preco)}</small></span>
+      <span class="qtd"><button data-q="${s.id}" data-d="-1" aria-label="Diminuir">-</button><span>${i.qtd}</span><button data-q="${s.id}" data-d="1" aria-label="Aumentar">+</button></span></div>`
+            }).join("") : "<p>O pedido está vazio. Porfavor faça um novo pedido.</p>";
+            $("#cartTotal").textContent = carrinho.length ? "Total: " + kz(totalCarrinho()) : "";
+            $("#btnCheckout").disabled = !carrinho.length;
+        }
+
+        /* ===== em caso de erro ===== */
+        const regras = {
+            nome: v => v.trim().split(/\s+/).length >= 2 || " Digite o nome completo.",
+            doc: v => /^[A-Za-z0-9]{6,15}$/.test(v.trim()) || " Use 6 letras ou números.",
+            nasc: v => (v && new Date(v) < new Date()) || " Digite uma data de nascimento válida.",
+            email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || " Digite um email válido.",
+            tel: v => /^\+?[0-9 ]{9,15}$/.test(v.trim()) || " Digite um Nº de telefone válido ( use 9 dígitos).",
+            mor: v => v.trim().length >= 8 || " Digite a morada completa."
+        };
+        /* zona de validação */
+        function validar(f) {
+            let ok = true;
+            Object.keys(regras).forEach(k => {
+                const el = f.elements[k], r = regras[k](el.value), msg = r === true ? "" : r;
+                el.setAttribute("aria-invalid", !!msg);
+                el.nextElementSibling.textContent = msg;
+                if (msg && ok) {el.focus(); ok = false}
+            });
+            return ok;
+        }
+
+        /* ===== nº do pedido e estado da consulta dos Pedidos ===== */
+        const novoNumero = () => "NP-" + Math.floor(100000 + Math.random() * 900000);
+        const ESTADOS = ["Recebido", "Em análise",  "Em preparação",  "Concluído"];
+        function estadoDe(p) {
+            const horas = (Date.now() - p.criado) / 36e5;
+            return Math.min(ESTADOS.length - 1, Math.floor(horas));
+        }
+
+        function consultar() {
+            const n = $("#nTrack").value.trim().toUpperCase();
+            const p = store.get("bv_orders", {})[n];
+            $("#trackRes").innerHTML = p ? `<p><strong>${esc(n)}</strong> · ${esc(p.nome)}<br>Tipo de entrega: ${esc(p.ent)} · ${kz(p.total)}</p>
+    <div class="estado">${ESTADOS.map((e, i) => `<span class="passo ${i <= estadoDe(p) ? "on" : ""}">${e}</span>`).join("")}</div>`
+                : `<p class="erro">Pedido não encontrado neste dispositivo.</p>`;
+        }
+
+        /* ===== selecionar, detalhes ===== */
+        document.addEventListener("click", e => {
+            const t = e.target.closest("button"); if (!t) return;
+            if (t.dataset.det) abrirDetalhes(+t.dataset.det);
+            if (t.dataset.add) {adicionar(+t.dataset.add); t.textContent = "Adicionado ✔"; setTimeout(() => t.textContent = t.closest(".card") ? "Selecionar" : "Selecionar", 1000)}
+            if (t.dataset.q) mudarQtd(+t.dataset.q, +t.dataset.d);
+            if (t.hasAttribute("data-close")) t.closest("dialog").close();
+        });
+        $("#btnCart").onclick = () => {desenharCarrinho(); $("#dCart").showModal()};
+        $("#btnTrack").onclick = () => {$("#trackRes").innerHTML = ""; $("#dTrack").showModal()};
+        $("#btnBuscar").onclick = consultar;
+        $("#btnCheckout").onclick = () => {$("#dCart").close(); $("#dForm").showModal()};
+        $("#form").addEventListener("submit", e => {
+            e.preventDefault();
+            if (!validar(e.target)) return;
+            const n = novoNumero(), orders = store.get("bv_orders", {});
+            orders[n] = {nome: e.target.nome.value.trim(), ent: e.target.ent.value, total: totalCarrinho(), criado: Date.now()};
+            store.set("bv_orders", orders);
+            carrinho = []; guardar(); e.target.reset();
+            $("#dForm").close(); $("#numPedido").textContent = n; $("#dOk").showModal();
+        });
+
+        /* ===== Arranque ===== */
+        iniciarFiltros(); desenharLista(); atualizarContador();
+    </script>
+</body>
+
+</html>
